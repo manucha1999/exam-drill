@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สนามซ้อมสอบ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3d4a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ซ้อมสอบ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Sarabun;font-weight:400;font-display:swap;src:url(fonts/sarabun-thai-400-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-weight:400;font-display:swap;src:url(fonts/sarabun-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F,U+20AC,U+2122}
+@font-face{font-family:Sarabun;font-weight:500;font-display:swap;src:url(fonts/sarabun-thai-500-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-weight:500;font-display:swap;src:url(fonts/sarabun-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F,U+20AC,U+2122}
+@font-face{font-family:Sarabun;font-weight:700;font-display:swap;src:url(fonts/sarabun-thai-700-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-weight:700;font-display:swap;src:url(fonts/sarabun-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F,U+20AC,U+2122}
+@font-face{font-family:Sarabun;font-weight:800;font-display:swap;src:url(fonts/sarabun-thai-800-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-weight:800;font-display:swap;src:url(fonts/sarabun-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F,U+20AC,U+2122}
+:root{color-scheme:light;--bg:#f5f5ec;--card:#fff;--ink:#22281a;--dim:#5d6551;--line:#d9dccb;--olive:#46532a;--on:#fff;--tint:#e6ead6;--hero:#3d4a24;--heroink:#fdfdf3;--yel:#ffe45c;--yelink:#2b2700;--ok:#1f7a3f;--okbg:#e0f3e4;--no:#c2255c;--nobg:#fde6ee;--dot:#cfd3bf;--fs:17px}
+:root[data-dk]{color-scheme:dark;--bg:#14170f;--card:#1f2418;--ink:#eceee0;--dim:#a9b09a;--line:#3a412e;--olive:#b7c98a;--on:#171b0f;--tint:#2c3421;--hero:#28311a;--heroink:#f3f5e6;--yel:#f2d24a;--yelink:#241f00;--ok:#7fd79a;--okbg:#1c3a26;--no:#ff8fb3;--nobg:#451c2b;--dot:#434a36}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 Sarabun,"Sukhumvit Set",Thonburi,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+#view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.in{max-width:680px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left))}
+.hero{background:var(--hero);color:var(--heroink);padding-top:env(safe-area-inset-top)}
+.hero .in{padding-top:16px;padding-bottom:20px}
+.hero .row{display:flex;align-items:center;gap:12px}
+.hero h1{font-size:30px;line-height:1.15;font-weight:800;flex:1}
+.hero p{opacity:.9;margin-top:6px}
+h2{font-size:1.2em;font-weight:800;line-height:1.3;margin:26px 0 10px}
+.in>h2:first-child{margin-top:0}
+.dim{color:var(--dim)}.sm{font-size:.86em}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--tint);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:48px;border-radius:11px;font-weight:700;padding:4px 6px;line-height:1.25}
+.seg button[aria-pressed=true]{background:var(--olive);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;min-width:56px;padding:6px 15px;border-radius:23px;border:1.5px solid var(--line);background:var(--card);font-weight:500;text-align:start;line-height:1.3}
+.chips button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--on);font-weight:700}
+.sub{background:var(--card);border:2px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.sub.on{border-color:var(--olive)}
+.sub>button{display:block;width:100%;text-align:start;padding:13px 14px 10px}
+.sub .t{display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.35}
+.sub .t span:nth-child(2){flex:1}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center;font-size:16px;line-height:1;color:transparent}
+.on>button .tick{background:var(--olive);border-color:var(--olive);color:var(--on)}
+.sub canvas{display:block;width:100%;margin:10px 0 6px}
+.sub .cat{border-top:1px solid var(--line);padding:4px 14px 12px}
+.sub .cat>button{min-height:44px;width:100%;text-align:start;font-weight:500;color:var(--olive);padding:0}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.bar{flex:none;background:var(--card);border-top:1px solid var(--line)}
+.bar .in{padding-top:10px;padding-bottom:10px;display:flex;gap:10px}
+.bar.end{padding-bottom:env(safe-area-inset-bottom)}
+.big{min-height:54px;border-radius:15px;background:var(--olive);color:var(--on);font-weight:800;font-size:1.06em;padding:8px 18px;flex:1;line-height:1.25}
+.big.alt{background:var(--tint);color:var(--ink);font-weight:700}
+.big.red{background:var(--no);color:var(--bg)}
+.big:disabled{opacity:.45}
+.fit{flex:0 0 auto}
+nav{flex:none;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button{min-height:54px;font-size:14px;font-weight:500;color:var(--dim);line-height:1.2;display:grid;place-items:center;gap:2px;padding:7px 2px}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--olive);font-weight:800}
+.note{background:var(--yel);color:var(--yelink);border-radius:16px;padding:14px;margin-bottom:18px}
+.note b{display:block}
+.note div{display:flex;gap:8px;margin-top:10px}
+.note button{min-height:46px;border-radius:12px;padding:4px 16px;font-weight:700;background:rgba(0,0,0,.1)}
+.note button:first-child{background:#2b2700;color:#fff3b0;flex:1}
+.top{flex:none;background:var(--hero);color:var(--heroink);padding-top:env(safe-area-inset-top)}
+.top .in{display:flex;align-items:center;gap:6px;padding-top:6px;padding-bottom:6px}
+.top button{min-width:46px;min-height:46px;font-weight:700;border-radius:12px}
+.top .c{flex:1;text-align:center;font-weight:700}
+.clock{font-variant-numeric:tabular-nums;font-weight:800;padding:0 10px}
+.clock.low{background:var(--yel);color:var(--yelink)}
+.prog{height:5px;background:rgba(255,255,255,.22)}.prog i{display:block;height:100%;background:var(--yel)}
+.ask{font-size:1.18em;font-weight:700;line-height:1.55;margin:6px 0 18px;overflow-wrap:anywhere}
+.opt{display:flex;gap:13px;align-items:center;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;min-height:60px;line-height:1.5}
+.opt span:nth-child(2){flex:1;overflow-wrap:anywhere}
+.bub{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center;font-weight:700;line-height:1}
+.opt.sel{border-color:var(--olive)}.opt.sel .bub{background:var(--olive);border-color:var(--olive);color:var(--on)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.no{background:var(--nobg);border-color:var(--no)}.opt.no .bub{background:var(--no);border-color:var(--no);color:var(--bg)}
+.opt em{font-style:normal;font-weight:800;font-size:.86em;flex:none}.ok em{color:var(--ok)}.no em{color:var(--no)}
+.why{background:var(--tint);border-radius:16px;padding:14px;margin-top:4px}
+.hl{background:var(--yel);color:var(--yelink);padding:.1em .3em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.score{text-align:center;padding:10px 0 4px}.score b{display:block;font-size:68px;line-height:1.05;font-weight:800}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;font-size:.86em;color:var(--dim);line-height:1.35}
+.nums b{display:block;font-size:1.75em;color:var(--ink);line-height:1.2}
+.br{margin-bottom:13px}.br .l{display:flex;gap:10px;line-height:1.4;margin-bottom:4px}.br .l span:first-child{flex:1}
+.br .g{height:12px;border-radius:6px;background:var(--dot);overflow:hidden}.br .g i{display:block;height:100%;background:var(--olive)}.br.weak .g i{background:var(--no)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.item .qq{font-weight:700;margin-bottom:6px}.item p{margin-top:5px;overflow-wrap:anywhere}
+.hist{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;line-height:1.4}
+.hist>span{flex:1}.hist>b{font-size:1.25em}
+.trend{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid var(--line)}
+.trend i{flex:1;max-width:34px;background:var(--olive);border-radius:4px 4px 0 0;min-height:3px}.trend i.x{background:var(--yel)}
+.empty{text-align:center;padding:46px 10px;color:var(--dim)}.empty b{display:block;color:var(--ink);font-size:1.2em;margin-bottom:6px}
+.set{display:block;margin:14px 0 6px;font-weight:700}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 32px));max-height:80%;padding:20px;overflow-y:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{margin:0 0 8px}.dbtn{display:grid;gap:10px;margin-top:18px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:12px}
+.sheet button{height:46px;border-radius:50px;border:2px solid var(--dim);font-weight:700;padding:0}
+.sheet .a{background:var(--olive);border-color:var(--olive);color:var(--on)}.sheet .ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}.sheet .no{background:var(--no);border-color:var(--no);color:var(--bg)}
+.sheet .cur{outline:3px solid var(--yel);outline-offset:1px}
+.load{height:10px;border-radius:5px;background:var(--dot);overflow:hidden;margin:16px auto;max-width:260px}.load i{display:block;height:100%;width:0;background:var(--olive)}
+</style>
+<script>
+// โทนสว่าง/มืด: ค่าที่ผู้ใช้เลือก > ธีมของหน้า claude.ai > ธีมของเครื่อง
+{const r=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+window.paintTheme=()=>{let k='auto',f='1';try{const p=JSON.parse(localStorage.getItem('drill.prefs')||'{}');k=p.look||k;f=p.fs||f}catch{}
+const t=k!=='auto'?k:r.dataset.theme||(mq.matches?'dark':'light');r.toggleAttribute('data-dk',t==='dark');r.style.setProperty('--fs',({0:15.5,1:17,2:19.5}[f]||17)+'px');window.onTheme&&window.onTheme()};
+paintTheme();mq.addEventListener&&mq.addEventListener('change',paintTheme);new MutationObserver(paintTheme).observe(r,{attributeFilter:['data-theme']})}
+</script>
+</head>
+<body>
+<div id="view" tabindex="-1"><div class="empty"><b>กำลังโหลดคลังข้อสอบ</b><span id="lmsg">รวม 3 วิชา</span><div class="load"><i id="lbar"></i></div></div></div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),K='กขคง';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUB={
+ p:{n:'เล่มพราง 60',c:{1:'ภาค 1 ธุรการกำลังพล',2:'ภาค 2 แบบธรรมเนียมและเครื่องแบบ',3:'ภาค 3 งานสารบรรณ เครื่องราชฯ',4:'ภาค 4 อุดมการณ์และผู้นำ',5:'ภาค 5 การเงินและงบประมาณ',6:'ภาค 6 กฎหมายและวินัยทหาร',7:'ภาค 7–8 รปภ. และความลับราชการ',9:'ภาค 9–10 มติ ครม. และเรื่องอื่น ๆ'}},
+ s:{n:'ระเบียบงานสารบรรณ 2563',c:{1:'บททั่วไป/หมวด 1',2:'หมวด 2 รับส่ง',3:'หมวด 3 เก็บ ยืม ทำลาย',4:'หมวด 4–5 ตรา แบบพิมพ์',5:'ผนวก ก รูปแบบหนังสือ',6:'ผนวก ข–ง',7:'ผนวก จ–ฉ',8:'ผนวก ช'}},
+ t:{n:'แบบธรรมเนียมทหาร 63',c:{1:'บท 1 สั่งการ/มอบอำนาจ',2:'บท 2 คำย่อ',3:'บท 3 สมาคม/การเมือง/ข่าว',4:'บท 4 การลา/วันหยุด',5:'บท 5 การรายงาน',6:'บท 6 การแต่งกาย',7:'บท 7 กองเกียรติยศ/ธง',8:'บท 8 คำนำนามสตรี',9:'บท 9 เคารพ/รักษาการณ์',10:'บท 10 บัตรประจำตัว',11:'บท 11 พิธีการ'}}};
+const catName=k=>SUB[k[0]].n+' · '+SUB[k[0]].c[k.slice(1)];
+
+/* ---------- ข้อมูลที่บันทึก ----------
+ stat[id]=[ครั้งที่ทำ, ครั้งที่ถูก, ต้องตอบถูกอีกกี่ครั้งจึงพ้นรายการข้อผิด, เวลา ms]
+ hist[id]={t,mode,title,n,ok,sec,by:{หมวด:[n,ok]}}   cur=ชุดที่ทำค้าง {u,...} หรือ {u,none:1} */
+const LS='drill.v1';
+let S={stat:{},hist:{},cur:{u:0,none:1},reset:0},P={mode:'practice',sub:['p','s','t'],cat:{},n:20,src:'all',pace:60,look:'auto',fs:'1'};
+let lsOK=true;
+try{const a=JSON.parse(localStorage.getItem(LS));if(a&&a.stat)S={...S,...a};P={...P,...JSON.parse(localStorage.getItem('drill.prefs')||'{}')}}catch{lsOK=false}
+const saveP=()=>{try{localStorage.setItem('drill.prefs',JSON.stringify(P))}catch{}};
+let pushT=0;
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));lsOK=true}catch{lsOK=false}clearTimeout(pushT);pushT=setTimeout(push,1200)}
+
+/* ---------- ซิงก์กับบัญชี: พื้นที่ส่วนตัวของผู้ใช้ในฐานข้อมูลของหน้า ---------- */
+let col=null,ready=false,rem={},pushing=false,again=false,sync='wait';
+const setSync=s=>{sync=s;const e=$('#sync');if(e)e.textContent=syncText()};
+const syncText=()=>({wait:'กำลังเชื่อมต่อที่เก็บคะแนน…',ok:'บันทึกในบัญชี Claude ของคุณแล้ว เปิดจากเครื่องอื่นก็เห็นคะแนนเดิม',busy:'กำลังบันทึก…',off:lsOK?'บันทึกไว้ในเครื่องนี้':'ยังบันทึกคะแนนไม่ได้ ปิดหน้านี้แล้วคะแนนจะหาย'}[sync]);
+const sOf=id=>BY[id]?BY[id].s:null;
+function merge(){ // ค่าที่ใหม่กว่าชนะ รายข้อ
+  let ch=false;const m=rem.meta;
+  if(m&&m.reset>S.reset){S.reset=m.reset;for(const i in S.stat)if(S.stat[i][3]<=S.reset)delete S.stat[i];for(const h in S.hist)if(S.hist[h].t<=S.reset)delete S.hist[h];if(S.cur.u<=S.reset)S.cur={u:S.reset,none:1};ch=true}
+  for(const s in SUB){const a=(rem['p-'+s]||{}).a||{};for(const i in a){const r=a[i];if(Array.isArray(r)&&r[3]>S.reset&&(!S.stat[i]||r[3]>S.stat[i][3])){S.stat[i]=r.slice();ch=true}}}
+  for(const k in rem)if(k.startsWith('h-')&&rem[k].t>S.reset&&!S.hist[k]){S.hist[k]=rem[k];ch=true}
+  const c=rem.cur;
+  if(c&&c.u>S.cur.u&&view!=='run'){S.cur=JSON.parse(JSON.stringify(c));ch=true}
+  if(!S.cur.none&&view!=='run'&&S.hist['h-'+S.cur.id]){S.cur={u:Date.now(),none:1};ch=true}
+  return ch}
+async function push(){
+  if(!col||!ready)return;if(pushing){again=true;return}
+  pushing=true;let wrote=false;
+  const put=async(k,d)=>{wrote=true;setSync('busy');await col.doc(k).set(d);rem[k]=JSON.parse(JSON.stringify(d))};
+  try{
+    if(S.reset>((rem.meta||{}).reset||0))await put('meta',{reset:S.reset});
+    for(const s in SUB){const k='p-'+s,r=rem[k]&&rem[k].a||{},mine={};let n=0;const pat={};
+      for(const i in S.stat)if(sOf(i)===s){mine[i]=S.stat[i];if(!r[i]||S.stat[i][3]>r[i][3]){pat[i]=S.stat[i];n++}}
+      const stale=Object.values(r).some(x=>x[3]<=S.reset);
+      if(stale||(n&&!rem[k]))await put(k,{a:mine});
+      else if(n){wrote=true;setSync('busy');const c=JSON.parse(JSON.stringify(pat));await col.doc(k).update({a:c});rem[k]={a:{...r,...c}}}}
+    for(const h in S.hist)if(!rem[h])await put(h,S.hist[h]);
+    for(const k of Object.keys(rem))if(k.startsWith('h-')&&rem[k].t<=S.reset){await col.doc(k).delete();delete rem[k]}
+    if(S.cur.u>((rem.cur||{}).u||0))await put('cur',S.cur);
+    setSync('ok')
+  }catch(e){setSync('off');if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted'))col=null;else{clearTimeout(pushT);pushT=setTimeout(push,20000)}}
+  pushing=false;if(again){again=false;push()}}
+async function connect(){
+  if(!window.claude||!claude.use)return setSync('off');
+  const slow=setTimeout(()=>{if(!ready)setSync('off')},10000);
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const id=db&&user&&await user.id();if(!id){clearTimeout(slow);return setSync('off')}
+    col=db.collection('data/users/'+id);
+    col.onSnapshot(q=>{
+      const n={};q.docs.forEach(d=>n[d.id]=d.data());rem=n;
+      if(!q.metadata.fromCache){ready=true;clearTimeout(slow)}
+      if(merge()){try{localStorage.setItem(LS,JSON.stringify(S))}catch{}if(view!=='run'&&view!=='result'&&!$('#dlg').open)draw(true)}
+      if(ready&&!q.metadata.hasPendingWrites){if(sync!=='busy')setSync('ok');clearTimeout(pushT);pushT=setTimeout(push,400)}
+    },()=>{col=null;setSync('off')});
+  }catch{setSync('off')}}
+
+/* ---------- คลังข้อสอบ ---------- */
+let Q=[],BY={};
+async function load(){
+  try{
+    const r=await fetch('questions.json');if(!r.ok)throw 0;
+    let txt='';
+    if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();let got=0;for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;txt+=dec.decode(value,{stream:true});$('#lbar').style.width=Math.min(100,got/6700)+'%';$('#lmsg').textContent='โหลดแล้ว '+Math.round(got/1024)+' KB'}txt+=dec.decode()}
+    else txt=await r.text();
+    Q=JSON.parse(txt);Q.forEach(q=>BY[q.id]=q);
+  }catch{$('#view').innerHTML='<div class="empty"><b>โหลดข้อสอบไม่สำเร็จ</b>ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง<div class="bar" style="border:0;background:none"><div class="in"><button class="big" data-act="reload">ลองใหม่</button></div></div></div>';return}
+  const boot=d=>{if(d&&d.cur&&d.cur.u>S.cur.u)S.cur=d.cur;const c=S.cur;
+    if(!c.none&&!c.ids.every(i=>BY[i]))S.cur={u:Date.now(),none:1};
+    if(!S.cur.none&&Date.now()-S.cur.u<18e5)resume();else go('home');connect()};
+  const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({cur:S.cur}));
+  boot(hot&&hot.data)}
+
+/* ---------- เลือกข้อ ---------- */
+const isWrong=id=>S.stat[id]&&S.stat[id][2]>0;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pool(){return Q.filter(q=>P.sub.includes(q.s)&&!((P.cat[q.s]||[]).length&&!P.cat[q.s].includes(q.c))&&(P.src==='all'||(P.src==='new'?!S.stat[q.id]:isWrong(q.id))))}
+function start(ids,mode,title){
+  if(!ids.length)return;
+  const now=Date.now(),dur=mode==='exam'?ids.length*P.pace*1000:0;
+  S.cur={u:now,id:now.toString(36)+Math.random().toString(36).slice(2,6),mode,title,ids,perm:ids.map(()=>shuf([0,1,2,3]).join('')),ans:ids.map(()=>-1),i:0,t0:now,dur,end:dur?now+dur:0,left:0};
+  save();view='run';draw()}
+function resume(){const c=S.cur;if(c.mode==='exam'&&c.end&&Date.now()>=c.end)return finish(true);view='run';draw()}
+const touch=()=>{S.cur.u=Date.now();save()};
+const right=(c,k)=>c.ans[k]===BY[c.ids[k]].a;
+function mark(id,ok){const s=S.stat[id]||[0,0,0,0];S.stat[id]=[s[0]+1,s[1]+(ok?1:0),ok?Math.max(0,s[2]-1):2,Date.now()]}
+let last=null,revAll=false;
+function finish(timeup){
+  const c=S.cur;if(c.none)return;const now=Date.now(),by={};let n=0,ok=0,did=0;
+  c.ids.forEach((id,k)=>{const q=BY[id],a=c.ans[k]>=0;if(a)did++;
+    if(c.mode==='exam'&&a)mark(id,right(c,k));
+    if(c.mode==='practice'&&!a)return;
+    const b=by[q.s+q.c]=by[q.s+q.c]||[0,0];b[0]++;n++;if(right(c,k)){b[1]++;ok++}});
+  S.cur={u:now,none:1};
+  if(!did){save();return go('home')}
+  const sec=Math.round((c.mode==='exam'?c.dur-(c.end?Math.max(0,c.end-now):c.left):now-c.t0)/1000);
+  const h={t:now,mode:c.mode,title:c.title,n,ok,sec,by};S.hist['h-'+c.id]=h;save();
+  last={c,h,timeup};revAll=false;view='result';draw()}
+
+/* ---------- หน้าจอ ---------- */
+let view='home',tab='home',openCat=null,wrongMax=40;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const hm=s=>s>=3600?Math.floor(s/3600)+' ชม. '+Math.round(s%3600/60)+' นาที':s>=60?Math.floor(s/60)+' นาที'+(s%60?' '+s%60+' วิ':''):s+' วิ';
+const clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const day=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' '+new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const chip=(act,v,l,on)=>`<button data-act="${act}" data-v="${v}" aria-pressed="${!!on}">${l}</button>`;
+const ICON={home:'<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/>',wrong:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5M12 8v4l3 2"/>',stats:'<path d="M5 20V11M12 20V4M19 20v-6"/>'};
+function shell(body,foot){
+  document.querySelectorAll('body>.top,body>.bar,body>nav').forEach(e=>e.remove());
+  $('#view').innerHTML=body;if(foot)$('#dlg').insertAdjacentHTML('beforebegin',foot)}
+function tabs(){const w=Q.filter(q=>isWrong(q.id)).length;return `<nav aria-label="เมนู"><div>${[['home','ทำข้อสอบ'],['wrong','ข้อที่ผิด'+(w?' '+w:'')],['stats','คะแนน']].map(([k,l])=>`<button data-act="tab" data-v="${k}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${l}</button>`).join('')}</div></nav>`}
+function go(t){tab=view=t;draw()}
+function draw(keep){const y=$('#view').scrollTop;({home,wrong,stats,run,result})[view]();$('#view').scrollTop=keep?y:0}
+
+function home(){
+  const done=Q.filter(q=>S.stat[q.id]).length,p=pool(),n=P.n?Math.min(P.n,p.length):p.length,c=S.cur;
+  shell(`<header class="hero"><div class="in"><div class="row"><h1>สนามซ้อมสอบ</h1></div><p>${done?`ทำไปแล้ว ${done.toLocaleString()} จาก ${Q.length.toLocaleString()} ข้อ`:`ข้อสอบ ${Q.length.toLocaleString()} ข้อ จาก 3 วิชา พร้อมเฉลยเหตุผล`}</p></div></header>
+<div class="in">${c.none?'':`<div class="note"><b>มีชุดที่ทำค้างไว้</b>${esc(c.title)} · ตอบแล้ว ${c.ans.filter(a=>a>=0).length} จาก ${c.ids.length} ข้อ${c.mode==='exam'?(c.end&&c.end<Date.now()?' · หมดเวลาแล้ว':' · เหลือ '+clock(c.end?c.end-Date.now():c.left)):''}<div><button data-act="resume">${c.mode==='exam'&&c.end&&c.end<Date.now()?'ดูผลคะแนน':'ทำต่อ'}</button><button data-act="drop">ทิ้งชุดนี้</button></div></div>`}
+<div class="seg">${chip('mode','practice','ฝึก<br><span class="sm">เฉลยทันที</span>',P.mode==='practice')}${chip('mode','exam','สอบจริง<br><span class="sm">จับเวลา ตรวจตอนจบ</span>',P.mode==='exam')}</div>
+<h2>เลือกวิชา</h2><div class="key sm dim"><span><i style="background:var(--ok)"></i>ทำได้</span><span><i style="background:var(--no)"></i>ยังผิดอยู่</span><span><i style="background:var(--dot)"></i>ยังไม่เคยทำ</span></div>
+${Object.keys(SUB).map(s=>{const on=P.sub.includes(s),cs=P.cat[s]||[],q=Q.filter(x=>x.s===s);return `<div class="sub${on?' on':''}"><button data-act="sub" data-v="${s}" aria-pressed="${on}"><span class="t"><span class="tick">✓</span><span>${SUB[s].n}</span><span class="dim sm">${q.length} ข้อ</span></span><canvas data-s="${s}" role="img" aria-label="ทำได้ ${q.filter(x=>S.stat[x.id]&&!isWrong(x.id)).length} ยังผิด ${q.filter(x=>isWrong(x.id)).length}"></canvas></button>${on?`<div class="cat"><button data-act="cats" data-v="${s}" aria-expanded="${openCat===s}">${cs.length?`เลือกไว้ ${cs.length} หมวด`:'ทุกหมวด'} · ${openCat===s?'ปิด':'เลือกหมวด'}</button>${openCat===s?`<div class="chips">${chip('cat',s+'0','ทุกหมวด',!cs.length)}${Object.entries(SUB[s].c).map(([k,l])=>chip('cat',s+k,l+` <span class="sm">(${q.filter(x=>x.c==k).length})</span>`,cs.includes(+k))).join('')}</div>`:''}</div>`:''}</div>`}).join('')}
+<h2>เอาข้อแบบไหน</h2><div class="chips">${[['all','สุ่มทั้งหมด'],['new','ยังไม่เคยทำ'],['wrong','ที่ยังผิดอยู่']].map(x=>chip('src',x[0],x[1],P.src===x[0])).join('')}</div>
+<h2>จำนวนข้อ</h2><div class="chips">${[10,20,50,100,0].map(x=>chip('n',x,x||'ทั้งหมด',P.n===x)).join('')}</div>
+${P.mode==='exam'?`<h2>เวลาต่อข้อ</h2><div class="chips">${[[30,'30 วินาที'],[45,'45 วินาที'],[60,'1 นาที'],[90,'1 นาทีครึ่ง']].map(x=>chip('pace',x[0],x[1],P.pace===x[0])).join('')}</div>`:''}</div>`,
+`<div class="bar"><div class="in"><button class="big" data-act="start"${n?'':' disabled'}>${!P.sub.length?'เลือกวิชาก่อน':!n?'ไม่มีข้อที่ตรงกับที่เลือก':P.mode==='exam'?`เริ่มสอบ ${n} ข้อ · ${hm(n*P.pace)}`:`เริ่มฝึก ${n} ข้อ`}</button></div></div>`+tabs());
+  dots()}
+function dots(){const st=getComputedStyle(document.documentElement),v=k=>st.getPropertyValue(k).trim(),ok=v('--ok'),no=v('--no'),d=v('--dot');
+  document.querySelectorAll('canvas[data-s]').forEach(c=>{const w=c.clientWidth;if(!w)return;const q=Q.filter(x=>x.s===c.dataset.s),step=7.6,per=Math.floor(w/step),gap=w/per,h=Math.ceil(q.length/per)*gap,r=Math.min(3,devicePixelRatio||1);
+    c.width=w*r;c.height=h*r;c.style.height=h+'px';const g=c.getContext('2d');g.scale(r,r);
+    q.forEach((x,i)=>{g.fillStyle=!S.stat[x.id]?d:isWrong(x.id)?no:ok;g.beginPath();g.arc((i%per+.5)*gap,(Math.floor(i/per)+.5)*gap,2.8,0,7);g.fill()})})}
+window.onTheme=dots;let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;dots()}});
+
+function run(){
+  const c=S.cur,k=c.i,q=BY[c.ids[k]],a=c.ans[k],pr=c.mode==='practice',sh=pr&&a>=0,N=c.ids.length,paused=!pr&&!c.end;
+  const body=paused?`<div class="in empty"><b>พักการสอบอยู่</b>เหลือเวลา ${clock(c.left)} โจทย์ซ่อนไว้จนกว่าจะทำต่อ</div>`:
+`<div class="in"><p class="dim sm">${esc(catName(q.s+q.c))}</p><p class="ask" id="ask">${esc(q.q)}</p>
+${[...c.perm[k]].map((o,j)=>{o=+o;const st=sh?(o===q.a?'ok':o===a?'no':''):o===a?'sel':'';return `<button class="opt ${st}" data-act="ans" data-v="${o}"${sh?' disabled':` aria-pressed="${o===a}"`}><span class="bub">${K[j]}</span><span>${esc(q.o[o])}</span>${st==='ok'?'<em>✓ ถูก</em>':st==='no'?'<em>✕ ผิด</em>':''}</button>`}).join('')}
+${sh?`<div class="why" id="why" aria-live="polite"><b class="hl">เฉลย ${K[c.perm[k].indexOf(q.a)]}</b> ${esc(q.e)}${isWrong(q.id)?`<p class="sm dim">เก็บไว้ใน "ข้อที่ผิด" จนกว่าจะตอบถูกอีก ${S.stat[q.id][2]} ครั้ง</p>`:''}</div>`:''}</div>`;
+  shell(body,`<div class="bar end"><div class="in">${paused?'<button class="big" data-act="pause">ทำต่อ</button>':`<button class="big alt fit" data-act="prev" aria-label="ข้อก่อนหน้า"${k?'':' disabled'}>‹ ก่อน</button>${k<N-1?`<button class="big${a<0?' alt':''}" data-act="next">${a<0?'ข้ามไปก่อน':'ข้อต่อไป'}</button>`:`<button class="big" data-act="end">${pr?'ดูผล':'ส่งคำตอบ'}</button>`}`}</div></div>`);
+  $('#view').insertAdjacentHTML('beforebegin',`<div class="top"><div class="in"><button data-act="quit" aria-label="ออก">✕</button><button class="c" data-act="sheet" aria-label="ดูทุกข้อ">ข้อ ${k+1} / ${N} ▾</button>${pr?`<span class="clock">ถูก ${c.ids.filter((_,i)=>c.ans[i]>=0&&right(c,i)).length}</span>`:`<button class="clock" id="clk" data-act="pause" aria-label="พักเวลา">${clock(c.end?c.end-Date.now():c.left)}</button>`}</div><div class="prog"><i style="width:${c.ans.filter(x=>x>=0).length/N*100}%"></i></div></div>`);
+  tick()}
+function tick(){const c=S.cur,e=$('#clk');if(view!=='run'||c.none||c.mode!=='exam'||!c.end)return;const l=c.end-Date.now();if(l<=0){$('#dlg').close();return finish(true)}if(e){e.textContent=clock(l);e.classList.toggle('low',l<Math.min(3e5,c.dur*.15))}}
+setInterval(tick,500);
+
+const card=(q,mine)=>`<div class="item"><p class="sm dim">${esc(catName(q.s+q.c))}</p><p class="qq">${esc(q.q)}</p>${mine===undefined||mine===q.a?'':`<p style="color:var(--no)">✕ ${mine<0?'ไม่ได้ตอบ':'คุณตอบ: '+esc(q.o[mine])}</p>`}<p><span class="hl">${esc(q.o[q.a])}</span></p><p class="sm dim">${esc(q.e)}</p></div>`;
+const bars=by=>Object.entries(by).map(([k,[n,ok]])=>({k,n,ok,p:pct(ok,n)})).sort((a,b)=>a.p-b.p||b.n-a.n).map(x=>`<div class="br${x.p<60?' weak':''}"><div class="l"><span>${esc(catName(x.k))}</span><span><b>${x.p}%</b> <span class="dim sm">${x.ok}/${x.n}</span></span></div><div class="g"><i style="width:${x.p}%"></i></div></div>`).join('');
+function result(){
+  const {c,h,timeup}=last,miss=c.ids.map((id,k)=>k).filter(k=>!right(c,k)&&(c.mode==='exam'||c.ans[k]>=0)),un=c.mode==='exam'?c.ans.filter(a=>a<0).length:0;
+  const list=revAll?c.ids.map((_,k)=>k).filter(k=>c.mode==='exam'||c.ans[k]>=0):miss;
+  shell(`<header class="hero"><div class="in score"><p>${timeup?'หมดเวลา ':''}${esc(h.title)}</p><b>${h.ok}/${h.n}</b><p>คิดเป็น ${pct(h.ok,h.n)}% · ใช้เวลา ${hm(h.sec)}${un?` · ไม่ได้ตอบ ${un} ข้อ`:''}</p></div></header><div class="in"><h2>คะแนนแยกหมวด</h2>${bars(h.by)}
+<h2>${revAll?'ทุกข้อในชุดนี้':miss.length?`ข้อที่ผิด ${miss.length} ข้อ`:'ถูกทุกข้อในชุดนี้'}</h2><div class="chips" style="margin-bottom:12px">${chip('rev',0,'เฉพาะข้อผิด',!revAll)}${chip('rev',1,'ดูทุกข้อ',revAll)}</div>${list.map(k=>card(BY[c.ids[k]],c.ans[k])).join('')}</div>`,
+  `<div class="bar end"><div class="in"><button class="big alt" data-act="tab" data-v="home">หน้าแรก</button>${miss.length?`<button class="big" data-act="redo">ฝึกข้อผิด ${miss.length} ข้อ</button>`:''}</div></div>`)}
+
+function wrong(){
+  const w=Q.filter(q=>isWrong(q.id)).sort((a,b)=>S.stat[b.id][3]-S.stat[a.id][3]);
+  shell(`<header class="hero"><div class="in"><h1>ข้อที่ผิด</h1><p>ตอบถูก 2 ครั้งติดกันแล้วข้อนั้นจะออกจากรายการเอง</p></div></header><div class="in" id="wl">${w.length?`<div class="nums">${Object.keys(SUB).map(s=>`<div><b>${w.filter(q=>q.s===s).length}</b>${SUB[s].n}</div>`).join('')}</div><h2>ล่าสุดอยู่บนสุด</h2><div id="wlist">${w.slice(0,wrongMax).map(q=>card(q)).join('')}</div>${w.length>wrongMax?`<button class="big alt" style="width:100%" data-act="more">แสดงเพิ่ม (เหลือ ${w.length-wrongMax})</button>`:''}`:`<div class="empty"><b>ยังไม่มีข้อที่ผิด</b>ข้อที่ตอบผิดจากการฝึกและการสอบจะมารวมที่นี่ให้ทำซ้ำ</div>`}</div>`,
+  (w.length?`<div class="bar"><div class="in"><button class="big" data-act="drill">ทำข้อผิดซ้ำ ${Math.min(20,w.length)} ข้อ</button>${w.length>20?`<button class="big alt fit" data-act="drillall">ทั้งหมด ${w.length}</button>`:''}</div></div>`:'')+tabs())}
+
+const hs=()=>Object.values(S.hist).sort((a,b)=>b.t-a.t);
+const hrow=h=>`${h.mode==='exam'?'สอบจริง':'ฝึก'} · ${h.title}`;
+function stats(){
+  const h=hs(),by={};let n=0,ok=0;
+  Q.forEach(q=>{const s=S.stat[q.id];if(!s)return;const b=by[q.s+q.c]=by[q.s+q.c]||[0,0];b[0]+=s[0];b[1]+=s[1];n+=s[0];ok+=s[1]});
+  const tr=h.slice(0,20).reverse();
+  shell(`<header class="hero"><div class="in"><h1>คะแนนย้อนหลัง</h1><p id="sync">${syncText()}</p></div></header><div class="in">
+<div class="nums"><div><b>${n.toLocaleString()}</b>ครั้งที่ตอบ</div><div><b>${n?pct(ok,n)+'%':'–'}</b>ตอบถูก</div><div><b>${h.length}</b>ชุดที่ทำ</div></div>
+${tr.length>1?`<h2>${tr.length} ชุดล่าสุด</h2><div class="trend" role="img" aria-label="คะแนนเป็นเปอร์เซ็นต์ ${tr.map(x=>pct(x.ok,x.n)).join(', ')}">${tr.map((x,i)=>`<i class="${i===tr.length-1?'x':''}" style="height:${pct(x.ok,x.n)}%"></i>`).join('')}</div><p class="sm dim">เก่าไปใหม่ แท่งเหลืองคือชุดล่าสุด ได้ ${pct(tr[tr.length-1].ok,tr[tr.length-1].n)}%</p>`:''}
+<h2>หมวดที่ควรทบทวนก่อน</h2>${n?`<p class="sm dim" style="margin-bottom:10px">เรียงจากอ่อนที่สุด สีชมพูคือต่ำกว่า 60%</p>${bars(by)}`:'<p class="dim">ทำข้อสอบชุดแรกแล้วจะเห็นว่าหมวดไหนอ่อน</p>'}
+<h2>ประวัติ</h2>${h.length?`<div id="hl">${h.slice(0,50).map(x=>`<div class="hist"><span>${esc(hrow(x))}<br><span class="sm dim">${day(x.t)} · ${hm(x.sec)}</span></span><b>${x.ok}/${x.n}</b></div>`).join('')}</div>${h.length>50?'<p class="sm dim">แสดง 50 ชุดล่าสุด</p>':''}`:'<p class="dim">ยังไม่มีประวัติ</p>'}
+<h2>ตั้งค่า</h2><span class="set">หน้าจอ</span><div class="seg">${[['auto','ตามเครื่อง'],['light','สว่าง'],['dark','มืด']].map(x=>chip('look',x[0],x[1],P.look===x[0])).join('')}</div>
+<span class="set">ขนาดตัวอักษร</span><div class="seg">${[['0','เล็ก'],['1','กลาง'],['2','ใหญ่']].map(x=>chip('fs',x[0],x[1],P.fs===x[0])).join('')}</div>
+<span class="set">สำรองคะแนน</span><p class="sm dim" style="margin-bottom:10px">คะแนนอยู่ในเครื่องนี้เท่านั้น เก็บไฟล์สำรองไว้เผื่อเปลี่ยนเครื่องหรือลบไอคอน</p><div class="seg"><button data-act="backup">บันทึกไฟล์สำรอง</button><button data-act="restore">กู้คืนจากไฟล์</button></div>
+<button class="big alt" style="width:100%;margin-top:22px;color:var(--no)" data-act="reset">ล้างคะแนนทั้งหมด</button></div>`,tabs())}
+addEventListener('claude:export',e=>{try{
+  if(view==='wrong')e.detail.setRows('#wlist',Q.filter(q=>isWrong(q.id)).map(q=>({'หมวด':catName(q.s+q.c),'โจทย์':q.q,'คำตอบ':q.o[q.a],'เหตุผล':q.e})));
+  if(view==='stats')e.detail.setRows('#hl',hs().map(x=>({'ชุด':hrow(x),'เวลา':day(x.t),'คะแนน':x.ok+'/'+x.n})))}catch{}});
+
+/* ---------- กล่องยืนยัน ---------- */
+function ask(t,p,btns){const d=$('#dlg');d.innerHTML=`<h2>${t}</h2><p>${p}</p><div class="dbtn">${btns.map(b=>`<button class="big ${b[2]||''}" data-act="${b[0]}">${b[1]}</button>`).join('')}<button class="big alt" data-act="close">กลับไปทำต่อ</button></div>`;d.showModal()}
+const title=()=>P.sub.length===3&&!Object.values(P.cat).some(c=>c.length)?'รวม 3 วิชา':P.sub.map(s=>{const c=P.cat[s]||[];return c.length===1?SUB[s].c[c[0]]:SUB[s].n+(c.length?` (${c.length} หมวด)`:'')}).join(' + ');
+
+const A={
+  reload:()=>location.reload(),tab:v=>go(v),
+  mode:v=>{P.mode=v},src:v=>{P.src=v},n:v=>{P.n=+v},pace:v=>{P.pace=+v},
+  sub:v=>{P.sub=P.sub.includes(v)?P.sub.filter(x=>x!==v):Object.keys(SUB).filter(x=>x===v||P.sub.includes(x))},
+  cats:v=>{openCat=openCat===v?null:v},
+  cat:v=>{const s=v[0],k=+v.slice(1),c=P.cat[s]||[];P.cat[s]=!k?[]:c.includes(k)?c.filter(x=>x!==k):[...c,k]},
+  start:()=>{const go1=()=>{const p=shuf(pool());start((P.n?p.slice(0,P.n):p).map(q=>q.id),P.mode,title())};S.cur.none?go1():ask('มีชุดที่ทำค้างไว้','ถ้าเริ่มชุดใหม่ ชุดที่ค้างจะถูกทิ้ง',[['force','เริ่มชุดใหม่']])},
+  force:()=>{S.cur={u:Date.now(),none:1};if(view==='wrong')A.drill();else A.start()},
+  resume,drop:()=>{S.cur={u:Date.now(),none:1};save();draw(true)},
+  ans:v=>{const c=S.cur,k=c.i;if(c.mode==='practice'){if(c.ans[k]>=0)return;c.ans[k]=+v;mark(c.ids[k],right(c,k))}else c.ans[k]=c.ans[k]===+v?-1:+v;touch();draw(true);const w=$('#why');if(w)w.scrollIntoView({block:'nearest'})},
+  next:()=>{if(S.cur.i<S.cur.ids.length-1){S.cur.i++;touch();draw()}},prev:()=>{if(S.cur.i){S.cur.i--;touch();draw()}},
+  jump:v=>{S.cur.i=+v;touch();draw()},
+  pause:()=>{const c=S.cur;if(c.end){c.left=Math.max(1000,c.end-Date.now());c.end=0}else{c.end=Date.now()+c.left;c.left=0}touch();draw()},
+  sheet:()=>{const c=S.cur;if(c.mode==='exam'&&!c.end)return;const d=$('#dlg');d.innerHTML=`<h2>กระดาษคำตอบ</h2><p class="dim">ตอบแล้ว ${c.ans.filter(a=>a>=0).length} จาก ${c.ids.length} ข้อ แตะเพื่อข้ามไปข้อนั้น</p><div class="sheet">${c.ids.map((_,k)=>`<button data-act="jump" data-v="${k}" class="${c.ans[k]<0?'':c.mode==='exam'?'a':right(c,k)?'ok':'no'}${k===c.i?' cur':''}">${k+1}</button>`).join('')}</div><div class="dbtn"><button class="big" data-act="end">${c.mode==='exam'?'ส่งคำตอบ':'จบแล้วดูผล'}</button><button class="big alt" data-act="close">ปิด</button></div>`;d.showModal();const x=d.querySelector('.cur');if(x)x.scrollIntoView({block:'center'})},
+  end:()=>{const c=S.cur,u=c.ans.filter(a=>a<0).length;if(c.mode==='exam')ask('ส่งคำตอบเลยไหม',u?`ยังไม่ได้ตอบ ${u} ข้อ ซึ่งจะนับเป็นผิด`:'ตอบครบทุกข้อแล้ว',[['submit','ส่งคำตอบ']]);else finish()},
+  submit:()=>finish(),
+  quit:()=>{const c=S.cur,d=c.ans.some(a=>a>=0);if(c.mode==='practice')return d?ask('ออกจากการฝึก','คำตอบที่ทำแล้วบันทึกไว้แล้ว',[['leave','พักไว้ กลับมาทำต่อทีหลัง'],['submit','จบแล้วดูผล','alt']]):A.kill();ask('ออกจากการสอบ','พักไว้ได้ เวลาจะหยุดจนกว่าจะกลับมา',[['leave','พักไว้ กลับมาทำต่อทีหลัง'],['kill','ทิ้งชุดนี้ ไม่คิดคะแนน','red']])},
+  leave:()=>{const c=S.cur;if(c.mode==='exam'&&c.end){c.left=Math.max(1000,c.end-Date.now());c.end=0}touch();go('home')},
+  kill:()=>{S.cur={u:Date.now(),none:1};save();go('home')},
+  rev:v=>{revAll=v==='1'},redo:()=>{const c=last.c;start(shuf(c.ids.filter((id,k)=>!right(c,k)&&(c.mode==='exam'||c.ans[k]>=0))),'practice','ข้อผิดจาก '+last.h.title.replace(/^(ข้อผิดจาก )+/,''))},
+  more:()=>{wrongMax+=40},
+  drill:n=>{const w=shuf(Q.filter(q=>isWrong(q.id)).map(q=>q.id));if(!S.cur.none)return ask('มีชุดที่ทำค้างไว้','ถ้าเริ่มชุดใหม่ ชุดที่ค้างจะถูกทิ้ง',[['force','เริ่มชุดใหม่']]);start(n==='all'?w:w.slice(0,20),'practice','ทบทวนข้อที่ผิด')},
+  drillall:()=>A.drill('all'),
+  look:v=>{P.look=v;saveP();paintTheme()},fs:v=>{P.fs=v;saveP();paintTheme()},
+  reset:()=>ask('ล้างคะแนนทั้งหมด','สถิติ ข้อที่ผิด และประวัติในเครื่องนี้จะหาย ถ้ายังไม่ได้สำรองไว้จะกู้คืนไม่ได้',[['wipe','ล้างทั้งหมด','red']]),
+  wipe:()=>{const t=Date.now();S={stat:{},hist:{},cur:{u:t,none:1},reset:t};save();draw()},
+  close:()=>{}};
+const REDRAW=['mode','src','n','pace','sub','cats','cat','rev','more','look','fs'];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;if($('#dlg').open)$('#dlg').close();A[a](b.dataset.v);if(REDRAW.includes(a)){saveP();draw(true)}});
+document.addEventListener('keydown',e=>{if(view!=='run'||$('#dlg').open||S.cur.none||(S.cur.mode==='exam'&&!S.cur.end))return;const c=S.cur;if('1234'.includes(e.key)&&e.key)A.ans(c.perm[c.i][e.key-1]);else if(e.key==='ArrowRight')A.next();else if(e.key==='ArrowLeft')A.prev()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(pushT);push()}else tick()});
+// ส่วนที่มีเฉพาะเว็บนอก Claude: เปิดแบบไม่ใช้เน็ต และสำรอง/กู้คืนคะแนนเป็นไฟล์
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+Object.assign(A,{
+  backup:async()=>{
+    const d=new Date(),name=`drill-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+    const f=new File([JSON.stringify({drill:1,stat:S.stat,hist:S.hist})],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)},
+  restore:()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.style.display='none';document.body.append(i);
+    i.onchange=async()=>{let n=0;const say=(t,p)=>{const d=$('#dlg');d.innerHTML='<h2></h2><p></p><div class="dbtn"><button class="big" data-act="close">ตกลง</button></div>';d.querySelector('h2').textContent=t;d.querySelector('p').textContent=p;d.showModal()};
+      try{const b=JSON.parse(await i.files[0].text());if(b.drill!==1)throw 0;const num=x=>typeof x==='number'&&isFinite(x);
+        for(const id in b.stat){const r=b.stat[id];if(BY[id]&&Array.isArray(r)&&r.length===4&&r.every(num)&&(!S.stat[id]||r[3]>S.stat[id][3])){S.stat[id]=r;n++}}
+        for(const k in b.hist){const h=b.hist[k];if(!S.hist[k]&&/^h-\w+$/.test(k)&&[h.t,h.n,h.ok,h.sec].every(num)&&typeof h.title==='string')S.hist[k]={t:h.t,mode:h.mode==='exam'?'exam':'practice',title:h.title,n:h.n,ok:h.ok,sec:h.sec,by:{}}}
+        save();draw(true);say('กู้คืนแล้ว',`นำคะแนนกลับมา ${n} ข้อ`)}catch{say('กู้คืนไม่สำเร็จ','ไฟล์นี้ไม่ใช่ไฟล์สำรองของเว็บนี้')}
+      i.remove()};i.click()}});
+load();
+}
+</script>
+</body>
+</html>
